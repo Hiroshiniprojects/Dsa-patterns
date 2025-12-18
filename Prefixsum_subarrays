@@ -1,0 +1,103 @@
+Prefix Sum + HashMap — What We Did (Exact Summary)
+Problem Context
+
+We want to count the number of continuous subarrays whose sum = k.
+
+1️⃣ Prefix Sum Meaning
+
+Prefix sum is the running sum of the array.
+
+At index i:
+
+prefixSum = nums[0] + nums[1] + ... + nums[i]
+
+2️⃣ Core Logic We Used
+
+At every index:
+
+diff = prefixSum - k
+
+
+If diff has appeared before, then:
+
+prefixSum - previousPrefixSum = k
+
+
+Which means:
+➡️ there exists a subarray ending at the current index whose sum is k.
+
+3️⃣ What the HashMap Stores
+HashMap<prefixSum, frequency>
+
+
+Key → prefix sum value
+
+Value → how many times that prefix sum has occurred so far
+
+This is not boolean (exists / not exists).
+It stores how many times it exists.
+
+4️⃣ Why map.put(0, 1) Is Needed
+
+Before starting the array:
+
+Prefix sum = 0
+
+It is considered to exist once
+
+This allows subarrays that start from index 0 to be counted.
+
+5️⃣ Why count += map.get(diff) (MOST IMPORTANT)
+
+If diff exists once → 1 subarray
+
+If diff exists twice → 2 subarrays
+
+If diff exists n times → n subarrays
+
+So we add the frequency, not just +1.
+
+That is why:
+
+count += map.get(diff)
+
+
+and not count++.
+
+6️⃣ Order of Operations (Critical)
+
+For each element:
+
+Update prefixSum
+
+Compute diff = prefixSum - k
+
+If diff exists → add map.get(diff) to count
+
+Store current prefixSum in map
+
+Prefix sum is stored after counting, not before.
+
+7️⃣ What We Confirmed Using the Example
+
+For:
+
+[1, 2, 3, -2, 5], k = 3
+
+
+Valid subarrays found:
+
+[1, 2]
+
+[3]
+
+[2, 3, -2]
+
+[-2, 5]
+
+Final count = 4
+
+8️⃣ Final Mental Rule (From Our Discussion)
+
+Prefix sum existence tells us a subarray is possible.
+Prefix sum frequency tells us how many subarrays exist.
